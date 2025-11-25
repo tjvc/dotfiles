@@ -55,3 +55,7 @@ set cursorline
 set mouse=
 
 set scrolloff=16
+
+set foldmethod=expr
+set foldexpr=nvim_treesitter#foldexpr()
+set nofoldenable

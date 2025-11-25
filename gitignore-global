@@ -12,3 +12,5 @@ tags
 .env.development.local
 
 .vscode
+
+.npmrc

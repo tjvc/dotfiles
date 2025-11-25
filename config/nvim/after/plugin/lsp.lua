@@ -28,7 +28,7 @@ vim.keymap.set('n', '<Leader>q', vim.diagnostic.setqflist)
 local format_buf = function()
   vim.lsp.buf.format {
     filter = function(client)
-      return client.name ~= 'tsserver'
+      return client.name ~= 'ts_ls'
     end,
   }
   -- https://github.com/neovim/neovim/issues/25014
@@ -80,7 +80,7 @@ local capabilities = require('cmp_nvim_lsp').default_capabilities()
 -- https://github.com/hrsh7th/nvim-cmp/issues/304
 capabilities['textDocument']['completion']['completionItem']['snippetSupport'] = false
 
-lspconfig.tsserver.setup {
+lspconfig.ts_ls.setup {
   capabilities = capabilities,
   on_attach = on_attach,
   root_dir = vim.loop.cwd,
@@ -105,6 +105,8 @@ lspconfig.ruby_lsp.setup({
   capabilities = capabilities,
   on_attach = on_attach,
 })
+
+lspconfig.terraformls.setup { capabilities = capabilities, on_attach = on_attach }
 
 local null_ls = require('null-ls')
 local sources = {

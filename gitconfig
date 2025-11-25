@@ -1,6 +1,7 @@
 [core]
 	editor = nvim
 	excludesfile = ~/.gitignore-global
+	pager = less -R
 [init]
 	templatedir = ~/.git-templates
 	defaultBranch = main
@@ -8,8 +9,11 @@
 	default = current
 [user]
 	name = Thom Carter
+	email = thom.carter@immersivelabs.com
 [rerere]
 	enabled = true
 [rebase]
 	autoStash = true
 	autosquash = true
+[gui]
+	editor = code
